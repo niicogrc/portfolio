@@ -19,4 +19,8 @@ npm run lint
 
 Los proyectos están en [`src/projects.ts`](src/projects.ts). Cada uno lleva nombre, descripción, tecnologías y enlaces; la imagen y la etiqueta son opcionales. Las capturas van en `public/proyectos/`, en WebP de 900 px de ancho.
 
+## Escribir un post
+
+Crea un `.md` en [`src/posts/`](src/posts). El nombre del archivo es la dirección (`/blog/nombre`) y la cabecera lleva `title`, `date` (`AAAA-MM`), `excerpt` y `tags`; `image` y `alt` son opcionales.
+
 Al fusionar en `main`, Vercel publica la web.
