@@ -5,7 +5,7 @@
   --bar: #151c16;
   --border: #223024;
   --text: #cfe3d2;
-  --muted: #6f8a74;
+  --muted: #84a08a;
   --accent: #39ff88;
   --accent-soft: rgba(57, 255, 136, 0.1);
   --blue: #6cb6ff;
@@ -21,11 +21,11 @@
   --bar: #ece7d8;
   --border: #cfc8b2;
   --text: #2b3a2e;
-  --muted: #7a8570;
-  --accent: #0a8f43;
+  --muted: #5f6a56;
+  --accent: #087a39;
   --accent-soft: rgba(10, 143, 67, 0.1);
   --blue: #1b62b8;
-  --amber: #a56a00;
+  --amber: #8a5800;
   --pink: #b8286f;
   --shadow: 0 20px 50px rgba(60, 50, 20, 0.18);
   --scan: transparent;
@@ -393,9 +393,90 @@ body {
 }
 
 /* Projects */
+.featured {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.featured-body { padding: 18px 20px 20px; }
+.featured .project-name { font-size: 1.15rem; }
+.featured-text { margin: 6px 0 18px; font-size: 14px; max-width: 68ch; }
+
+.compare {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.compare img { width: 100%; height: 100%; object-fit: cover; }
+.compare-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.compare-tag {
+  position: absolute;
+  bottom: 12px;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: #0d120e;
+  color: #cfe3d2;
+}
+.compare-tag-before { left: 12px; }
+.compare-tag-after { right: 12px; color: #39ff88; }
+.compare::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background: #39ff88;
+  pointer-events: none;
+}
+.compare-handle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--split);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #39ff88;
+  color: #0d120e;
+  pointer-events: none;
+}
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.compare:has(input:focus-visible) .compare-handle { outline: 3px solid #fff; outline-offset: 2px; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.metric dt { font-size: 12px; color: var(--muted); }
+.metric dd { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.metric del { text-decoration-color: var(--pink); }
+.metric ins { font-size: 1.2rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+.metrics-note { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.featured .project-links { margin-top: 14px; }
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 .project-card {
@@ -405,15 +486,32 @@ body {
   padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 6px;
+  overflow: hidden;
   transition: border-color 0.2s, background 0.2s;
 }
 .project-card:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-.project-name { font-size: 0.95rem; font-weight: 700; color: var(--amber); }
+.project-shot {
+  width: calc(100% + 32px);
+  max-width: none;
+  height: auto;
+  margin: -14px -16px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.project-name { font-size: 0.95rem; font-weight: 700; color: var(--amber); overflow-wrap: anywhere; }
+.project-badge { font-size: 12px; color: var(--accent); }
 .project-desc { color: var(--muted); font-size: 13px; flex: 1; }
 .project-card .work-skills { margin-top: 0; }
-.project-links { display: flex; gap: 14px; font-size: 13px; }
-.project-links a { color: var(--blue); }
-.project-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.project-links a { color: var(--blue); padding: 4px 0; }
+.project-links a:hover, .footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.footer a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .featured-body { padding: 16px; }
+}
