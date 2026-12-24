@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { hintCompare } from './effects/compareHint'
+import { CountUp } from './effects/CountUp'
+import { useOnceVisible } from './effects/motion'
 import { projects, taller, type Project } from './projects'
 
 function Tags({ items }: { items: string[] }) {
@@ -21,8 +24,10 @@ function Links({ name, items }: { name: string; items: Project['links'] }) {
 
 function BeforeAfter() {
   const [split, setSplit] = useState(50)
+  const compare = useRef<HTMLDivElement>(null)
+  useOnceVisible(compare, 0.6, hintCompare)
   return (
-    <div className="compare" style={{ '--split': `${split}%` } as React.CSSProperties}>
+    <div ref={compare} className="compare" style={{ '--split': `${split}%` } as React.CSSProperties}>
       <img src={taller.after} width="1600" height="1000" loading="lazy" alt="Portada de la 2.0: una talla en primer plano y el titular «Imágenes que hablan con el alma»" />
       <img src={taller.before} width="1600" height="1000" loading="lazy" className="compare-before" alt="Portada de la 1.0: «Bienvenido a la nueva era del arte religioso» sobre cuatro fotos" />
       <span className="compare-tag compare-tag-before" aria-hidden="true">1.0 · 2025</span>
@@ -54,7 +59,7 @@ export function FeaturedProject() {
           {taller.metrics.map(metric => (
             <div key={metric.label} className="metric">
               <dt>{metric.label}</dt>
-              <dd><del>{metric.before}</del> <span aria-hidden="true">→</span> <ins>{metric.after}</ins></dd>
+              <dd><del>{metric.before}</del> <span aria-hidden="true">→</span> <ins><CountUp from={metric.before} to={metric.after} /></ins></dd>
             </div>
           ))}
         </dl>

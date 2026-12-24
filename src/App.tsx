@@ -1,4 +1,8 @@
 import { useState, useEffect } from 'react'
+import { flushSync } from 'react-dom'
+import { Effects } from './effects/Effects'
+import { repaintTheme } from './effects/events'
+import { Shell } from './effects/Shell'
 import { FeaturedProject, ProjectGrid } from './Projects'
 import { BlogList, BlogPost } from './Blog'
 import './App.css'
@@ -44,7 +48,6 @@ const MailIcon = () => (
   </svg>
 )
 
-const TYPED_COMMAND = 'whoami'
 const postSlug = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1]
 
 function Prompt({ path = '~', children }: { path?: string; children: React.ReactNode }) {
@@ -78,20 +81,11 @@ function App() {
     }
     return 'dark'
   })
-  const [typed, setTyped] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? TYPED_COMMAND : ''
-  )
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
-
-  useEffect(() => {
-    if (typed.length >= TYPED_COMMAND.length) return
-    const id = setTimeout(() => setTyped(TYPED_COMMAND.slice(0, typed.length + 1)), 110)
-    return () => clearTimeout(id)
-  }, [typed])
 
   // El navegador busca el ancla antes de que React pinte la página
   useEffect(() => {
@@ -99,13 +93,12 @@ function App() {
   }, [])
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark')
+    repaintTheme(() => flushSync(() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')))
   }
-
-  const done = typed.length >= TYPED_COMMAND.length
 
   return (
     <div className="container">
+      <Effects />
       <div className="term">
         <header className="term-bar">
           <div className="term-dots" aria-hidden="true">
@@ -139,14 +132,7 @@ function App() {
           {/* Hero */}
           <section className="hero fade-in" id="hero">
             <div className="hero-content">
-              <p className="prompt">
-                <span className="prompt-user">nico@valencia</span>
-                <span className="prompt-sep">:</span>
-                <span className="prompt-path">~</span>
-                <span className="prompt-dollar">$</span>
-                <span className="prompt-cmd">{typed}</span>
-                {!done && <span className="cursor" aria-hidden="true" />}
-              </p>
+              <Prompt>whoami</Prompt>
               <h1 className="hero-title">
                 Buenas! Me llamo <span className="highlight">Nico García</span>
               </h1>
@@ -263,9 +249,7 @@ function App() {
           </section>
 
           <section className="section end-prompt">
-            <Prompt>
-              <span className="cursor" aria-hidden="true" />
-            </Prompt>
+            <Shell onTheme={toggleTheme} />
           </section>
         </main>
         )}

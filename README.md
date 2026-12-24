@@ -23,4 +23,8 @@ Los proyectos están en [`src/projects.ts`](src/projects.ts). Cada uno lleva nom
 
 Crea un `.md` en [`src/posts/`](src/posts). El nombre del archivo es la dirección (`/blog/nombre`) y la cabecera lleva `title`, `date` (`AAAA-MM`), `excerpt` y `tags`; `image` y `alt` son opcionales.
 
+## Efectos
+
+Están en [`src/effects/`](src/effects): el arranque, los comandos que se teclean, el fondo y la terminal del final (escribe `help`). Con `prefers-reduced-motion` no hay animaciones, y el texto está siempre en el DOM. Para volver a ver el arranque, escribe `reboot`.
+
 Al fusionar en `main`, Vercel publica la web.

@@ -1,0 +1,129 @@
+@property --split {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+/* La impresora (printer.ts) sustituye a la entrada suave */
+[data-fx] .fade-in { animation: none; }
+::highlight(fx-untyped) { color: transparent; }
+.fx-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8.4px;
+  height: 18px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  pointer-events: none;
+}
+
+.fx-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Arranque: dos mitades que se abren desde una línea, como un tubo al encenderse */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--muted);
+  /* Por si el temporizador no llegara a quitarla */
+  animation: bootGone 0s 6s forwards;
+}
+.boot::before,
+.boot::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50%;
+  background: var(--bg);
+  transform-origin: top;
+}
+.boot::after { inset: 50% 0 0; transform-origin: bottom; }
+.boot-log {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(420px, calc(100% - 40px));
+  transform: translate(-50%, -50%);
+}
+.boot-log p { animation: bootLine 0s both; }
+.boot-log b { color: var(--accent); }
+.boot-log .boot-bar {
+  height: 14px;
+  margin: 16px 0 12px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 12px);
+  animation: bootBar 1s steps(20) 0.1s both;
+}
+.boot-log .boot-skip { font-size: 12px; animation: none; }
+.boot-open .boot-log { visibility: hidden; }
+.boot-open { background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; animation: bootBeam 0.56s ease-out both; }
+.boot-open::before,
+.boot-open::after { animation: bootHalf 0.38s cubic-bezier(0.7, 0, 0.2, 1) 0.18s both; }
+
+@keyframes bootGone { to { visibility: hidden; } }
+@keyframes bootLine { from { opacity: 0; } }
+@keyframes bootBar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes bootBeam {
+  from { background-size: 0 2px; }
+  32% { background-size: 100% 2px; }
+  70%, to { background-size: 100% 0; }
+}
+@keyframes bootHalf { to { transform: scaleY(0); } }
+
+/* Cambio de tema */
+[data-repaint] *, [data-repaint] body { transition: none !important; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: repaint 0.5s steps(26) both; }
+@keyframes repaint { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* Cifras del TFG */
+.count { position: relative; display: inline-block; }
+.count-live { position: absolute; top: 0; left: 0; white-space: nowrap; }
+.count[data-counting] .count-final { opacity: 0; }
+.count[data-counted] { animation: countDone 0.9s ease-out; }
+@keyframes countDone { from { text-shadow: 0 0 18px var(--accent); } to { text-shadow: 0 0 18px transparent; } }
+
+/* Prompt final */
+.shell-entry { margin-bottom: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.shell-output { color: var(--muted); white-space: pre-wrap; }
+.shell-help div { display: flex; gap: 0 12px; }
+.shell-help dt { flex: 0 0 14ch; color: var(--amber); }
+.shell-line { position: relative; display: flex; align-items: center; }
+.shell-input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-transform: lowercase;
+  caret-color: var(--accent);
+  caret-shape: block;
+}
+.shell-input::placeholder { color: var(--muted); opacity: 1; }
+.shell-line:focus-within { box-shadow: 0 1px var(--accent); }
+/* El bloque parpadea en el hueco del texto hasta que se escribe */
+.shell-line .cursor { order: 1; flex: none; margin-right: 0.4em; }
+.shell-input { order: 2; }
+.shell-line:focus-within .cursor, .shell-input:not(:placeholder-shown) + .cursor { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-punchline { animation: bootLine 0s 1.9s both; }
+}
+
+@media (pointer: coarse) {
+  /* Por debajo de 16px, iOS amplía la página al enfocar */
+  .shell-input { font-size: 16px; }
+}
