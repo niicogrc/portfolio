@@ -4,7 +4,9 @@ import { Effects } from './effects/Effects'
 import { repaintTheme } from './effects/events'
 import { Shell } from './effects/Shell'
 import { FeaturedProject, ProjectGrid } from './Projects'
+import { BlogList, BlogPost } from './Blog'
 import './App.css'
+import './Blog.css'
 
 // Icons as simple SVG components
 const SunIcon = () => (
@@ -46,16 +48,7 @@ const MailIcon = () => (
   </svg>
 )
 
-// Blog posts data
-const blogPosts = [
-  {
-    id: 1,
-    title: "Próximamente...",
-    date: "2026",
-    excerpt: "Aquí iré compartiendo ideas sobre producto, desarrollo y todo lo que vaya aprendiendo.",
-    slug: "#"
-  }
-]
+const postSlug = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1]
 
 function Prompt({ path = '~', children }: { path?: string; children: React.ReactNode }) {
   return (
@@ -94,6 +87,11 @@ function App() {
     localStorage.setItem('theme', theme)
   }, [theme])
 
+  // El navegador busca el ancla antes de que React pinte la página
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [])
+
   const toggleTheme = () => {
     repaintTheme(() => flushSync(() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')))
   }
@@ -117,13 +115,19 @@ function App() {
         </header>
 
         <nav className="navbar" aria-label="Secciones">
-          <a href="#about" className="nav-link">about.md</a>
-          <a href="#experience" className="nav-link">experience/</a>
-          <a href="#projects" className="nav-link">projects/</a>
-          <a href="#blog" className="nav-link">blog/</a>
-          <a href="#contact" className="nav-link">contact.sh</a>
+          <a href="/#about" className="nav-link">about.md</a>
+          <a href="/#experience" className="nav-link">experience/</a>
+          <a href="/#projects" className="nav-link">projects/</a>
+          <a href="/#blog" className="nav-link">blog/</a>
+          <a href="/#contact" className="nav-link">contact.sh</a>
         </nav>
 
+        {postSlug ? (
+          <main className="main">
+            <Prompt path="~/blog"><span className="cmd-name">cat</span> {postSlug}.md</Prompt>
+            <BlogPost slug={postSlug} />
+          </main>
+        ) : (
         <main className="main">
           {/* Hero */}
           <section className="hero fade-in" id="hero">
@@ -241,23 +245,14 @@ function App() {
           <section className="section fade-in" id="blog" style={{ animationDelay: '0.3s' }}>
             <Prompt><span className="cmd-name">ls</span> <span className="cmd-flag">-la</span> blog/</Prompt>
             <h2 className="section-title"># Blog</h2>
-            <div className="blog-list">
-              {blogPosts.map(post => (
-                <article key={post.id} className="blog-post">
-                  <div className="blog-header">
-                    <h3 className="blog-title">{post.title}</h3>
-                    <span className="blog-date">{post.date}</span>
-                  </div>
-                  <p className="blog-excerpt">{post.excerpt}</p>
-                </article>
-              ))}
-            </div>
+            <BlogList />
           </section>
 
           <section className="section end-prompt">
             <Shell onTheme={toggleTheme} />
           </section>
         </main>
+        )}
 
         <footer className="footer">
           <p>built with care · {new Date().getFullYear()} · <a href="https://github.com/niicogrc/portfolio" target="_blank" rel="noopener noreferrer">código</a></p>
