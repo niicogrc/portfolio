@@ -13,7 +13,7 @@ function Links({ name, items }: { name: string; items: Project['links'] }) {
   return (
     <div className="project-links">
       {items.map(({ label, url }) => (
-        <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}: ${label}`}>[{label}]</a>
+        <a key={url} href={url} {...(url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} aria-label={`${name}: ${label}`}>[{label}]</a>
       ))}
     </div>
   )
@@ -70,7 +70,7 @@ export function ProjectGrid() {
   return (
     <div className="project-grid">
       {projects.map(project => (
-        <article key={project.name} className="project-card">
+        <article key={project.name} className={project.wide ? 'project-card wide' : 'project-card'}>
           {project.image && (
             <img className="project-shot" src={project.image.src} alt={project.image.alt} width="900" height="562" loading="lazy" />
           )}
