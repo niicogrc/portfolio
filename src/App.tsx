@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { FeaturedProject, ProjectGrid } from './Projects'
 import './App.css'
 
 // Icons as simple SVG components
@@ -50,34 +51,6 @@ const blogPosts = [
     excerpt: "Aquí iré compartiendo ideas sobre producto, desarrollo y todo lo que vaya aprendiendo.",
     slug: "#"
   }
-]
-
-const projects = [
-  {
-    name: 'worldcup-2026',
-    description: 'Porra web del Mundial 2026 entre amigos: fase de grupos y playoffs con sistema 1-X-2, bonus Bota de Oro y ranking automático.',
-    stack: ['TypeScript', 'PostgreSQL', 'Vercel'],
-    repo: 'https://github.com/niicogrc/worldcup-2026',
-    demo: 'https://worldcup-2026-niicogrcs-projects.vercel.app',
-  },
-  {
-    name: 'telegram-nutricion-bot',
-    description: 'Bot de Telegram con IA que manda cada mañana el menú del día y resuelve dudas de intercambios de comida. Corre 24/7 en producción.',
-    stack: ['Python', 'Claude API', 'Railway'],
-    repo: 'https://github.com/niicogrc/telegram-nutricion-bot',
-  },
-  {
-    name: 'CompressedBlocksPlugin',
-    description: 'Plugin de Paper para Minecraft que comprime bloques 9:1 por niveles y los descomprime con el crafteo vanilla.',
-    stack: ['Java', 'Paper'],
-    repo: 'https://github.com/niicogrc/CompressedBlocksPlugin',
-  },
-  {
-    name: 'portfolio',
-    description: 'Esta misma web: React + Vite con estética de terminal.',
-    stack: ['React', 'TypeScript', 'Vite'],
-    repo: 'https://github.com/niicogrc/portfolio',
-  },
 ]
 
 const TYPED_COMMAND = 'whoami'
@@ -145,7 +118,7 @@ function App() {
           <button
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={`Cambiar a modo ${theme === 'dark' ? 'claro' : 'oscuro'}`}
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -197,7 +170,7 @@ function App() {
               </div>
             </div>
             <div className="hero-avatar">
-              <img src="/nico1.jpg" alt="Nico García" />
+              <img src="/nico1.jpg" alt="Nico García" width="480" height="480" />
               <span className="avatar-caption">nico1.jpg</span>
             </div>
           </section>
@@ -272,27 +245,11 @@ function App() {
 
           {/* Projects */}
           <section className="section fade-in" id="projects" style={{ animationDelay: '0.28s' }}>
-            <Prompt><span className="cmd-name">ls</span> <span className="cmd-flag">-la</span> projects/</Prompt>
+            <Prompt><span className="cmd-name">diff</span> tfg-1.0 tfg-2.0</Prompt>
             <h2 className="section-title"># Proyectos</h2>
-            <div className="project-grid">
-              {projects.map(project => (
-                <article key={project.name} className="project-card">
-                  <h3 className="project-name">{project.name}</h3>
-                  <p className="project-desc">{project.description}</p>
-                  <div className="work-skills">
-                    {project.stack.map(tech => (
-                      <span key={tech} className="skill-tag">{tech}</span>
-                    ))}
-                  </div>
-                  <div className="project-links">
-                    <a href={project.repo} target="_blank" rel="noopener noreferrer">[código]</a>
-                    {project.demo && (
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">[demo]</a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <FeaturedProject />
+            <Prompt><span className="cmd-name">ls</span> <span className="cmd-flag">-la</span> projects/</Prompt>
+            <ProjectGrid />
           </section>
 
           {/* Blog */}
@@ -320,7 +277,7 @@ function App() {
         </main>
 
         <footer className="footer">
-          <p>built with care · 2026</p>
+          <p>built with care · {new Date().getFullYear()} · <a href="https://github.com/niicogrc/portfolio" target="_blank" rel="noopener noreferrer">código</a></p>
         </footer>
       </div>
     </div>

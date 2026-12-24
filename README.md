@@ -1,47 +1,22 @@
-# 👨‍💻 Nico García - Portfolio
+# nicogarcia.dev
 
-Portfolio personal desarrollado con React + TypeScript + Vite.
+Mi portfolio, con estética de terminal: experiencia, proyectos y contacto.
 
-## 🌐 Sobre el proyecto
+**[nicogarcia.dev](https://nicogarcia.dev)**
 
-Un portfolio minimalista y moderno que muestra mi experiencia profesional, proyectos y blog personal.
+Hecho con React 19, TypeScript y Vite. Modo oscuro y claro, y sin más dependencias que React.
 
-### ✨ Características
-
-- 🌙 Modo oscuro/claro
-- 📱 Diseño responsive
-- ⚡ Carga ultra rápida con Vite
-- 🎨 Animaciones suaves
-
-## 🛠️ Stack Tecnológico
-
-- **React 18** - Librería UI
-- **TypeScript** - Tipado estático
-- **Vite** - Build tool
-- **CSS3** - Estilos personalizados
-
-## 🚀 Instalación
+## En local
 
 ```bash
-# Clonar el repositorio
-git clone https://github.com/niicogrc/portfolio.git
-
-# Instalar dependencias
 npm install
-
-# Iniciar servidor de desarrollo
-npm run dev
-
-# Build para producción
-npm run build
+npm run dev      # desarrollo
+npm run build    # comprueba tipos y compila
+npm run lint
 ```
 
-## 📫 Contacto
+## Añadir un proyecto
 
-- **Email:** nicogtdm@gmail.com
-- **LinkedIn:** [nicolasgarciacosta](https://www.linkedin.com/in/nicolasgarciacosta/)
-- **GitHub:** [niicogrc](https://github.com/niicogrc)
+Los proyectos están en [`src/projects.ts`](src/projects.ts). Cada uno lleva nombre, descripción, tecnologías y enlaces; la imagen y la etiqueta son opcionales. Las capturas van en `public/proyectos/`, en WebP de 900 px de ancho.
 
----
-
-_Hecho con ❤️ en Valencia, España 🇪🇸_
+Al fusionar en `main`, Vercel publica la web.
