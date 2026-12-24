@@ -515,3 +515,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .featured-body { padding: 16px; }
 }
+
+@media (max-width: 370px) {
+  .metric dd { white-space: normal; }
+  .metric ins { display: inline-block; font-size: 1.05rem; white-space: nowrap; }
+}
